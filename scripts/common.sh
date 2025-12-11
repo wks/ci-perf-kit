@@ -96,13 +96,13 @@ build_openjdk_with_mmtk() {
     cd $openjdk_path
     export DEBUG_LEVEL=$debug_level
     sh configure --disable-warnings-as-errors --with-debug-level=$DEBUG_LEVEL
-    make product-bundles CONF=linux-x86_64-normal-server-$DEBUG_LEVEL THIRD_PARTY_HEAP=$PWD/../../openjdk
+    make product-bundles CONF=linux-x86_64-server-$DEBUG_LEVEL THIRD_PARTY_HEAP=$PWD/../../openjdk
 
     # copy to build_path
-    cp -r $openjdk_path/build/linux-x86_64-normal-server-$DEBUG_LEVEL $kit_build/$build_path
+    cp -r $openjdk_path/build/linux-x86_64-server-$DEBUG_LEVEL $kit_build/$build_path
     # Copy bundles to upload
     mkdir -p $kit_upload/$build_path
-    cp -r $openjdk_path/build/linux-x86_64-normal-server-$DEBUG_LEVEL/bundles/*_bin.tar.gz $kit_upload/$build_path
+    cp -r $openjdk_path/build/linux-x86_64-server-$DEBUG_LEVEL/bundles/*_bin.tar.gz $kit_upload/$build_path
 }
 
 # build_openjdk ’binding_path' 'plan' 'debug_level' 'build_path'
@@ -118,13 +118,13 @@ build_openjdk_with_mmtk_plan() {
     export DEBUG_LEVEL=$debug_level
     export MMTK_PLAN=$plan
     sh configure --disable-warnings-as-errors --with-debug-level=$DEBUG_LEVEL
-    make product-bundles CONF=linux-x86_64-normal-server-$DEBUG_LEVEL THIRD_PARTY_HEAP=$PWD/../../openjdk
+    make product-bundles CONF=linux-x86_64-server-$DEBUG_LEVEL THIRD_PARTY_HEAP=$PWD/../../openjdk
 
     # copy to build_path
-    cp -r $openjdk_path/build/linux-x86_64-normal-server-$DEBUG_LEVEL $kit_build/$build_path
+    cp -r $openjdk_path/build/linux-x86_64-server-$DEBUG_LEVEL $kit_build/$build_path
     # Copy bundles to upload
     mkdir -p $kit_upload/$build_path
-    cp -r $openjdk_path/build/linux-x86_64-normal-server-$DEBUG_LEVEL/bundles/*_bin.tar.gz $kit_upload/$build_path
+    cp -r $openjdk_path/build/linux-x86_64-server-$DEBUG_LEVEL/bundles/*_bin.tar.gz $kit_upload/$build_path
 }
 
 # build_openjdk 'openjdk_path' 'debug_level' 'build_path'
@@ -136,13 +136,13 @@ build_openjdk() {
     cd $openjdk_path
     export DEBUG_LEVEL=$debug_level
     sh configure --disable-warnings-as-errors --with-debug-level=$DEBUG_LEVEL --with-jvm-features=zgc
-    make product-bundles CONF=linux-x86_64-normal-server-$DEBUG_LEVEL
+    make product-bundles CONF=linux-x86_64-server-$DEBUG_LEVEL
 
     # copy to build_path
-    cp -r $openjdk_path/build/linux-x86_64-normal-server-$DEBUG_LEVEL $kit_build/$build_path
+    cp -r $openjdk_path/build/linux-x86_64-server-$DEBUG_LEVEL $kit_build/$build_path
     # Copy bundles to upload
     mkdir -p $kit_upload/$build_path
-    cp -r $openjdk_path/build/linux-x86_64-normal-server-$DEBUG_LEVEL/bundles/*_bin.tar.gz $kit_upload/$build_path
+    cp -r $openjdk_path/build/linux-x86_64-server-$DEBUG_LEVEL/bundles/*_bin.tar.gz $kit_upload/$build_path
 }
 
 # build_openjdk_with_features 'openjdk_path' 'debug_level' 'build_path' 'features'
@@ -155,13 +155,13 @@ build_openjdk_with_features() {
     cd $openjdk_path
     export DEBUG_LEVEL=$debug_level
     sh configure --disable-warnings-as-errors --with-debug-level=$DEBUG_LEVEL --with-jvm-features=$features
-    make product-bundles CONF=linux-x86_64-normal-server-$DEBUG_LEVEL
+    make product-bundles CONF=linux-x86_64-server-$DEBUG_LEVEL
 
     # copy to build_path
-    cp -r $openjdk_path/build/linux-x86_64-normal-server-$DEBUG_LEVEL $kit_build/$build_path
+    cp -r $openjdk_path/build/linux-x86_64-server-$DEBUG_LEVEL $kit_build/$build_path
     # Copy bundles to upload
     mkdir -p $kit_upload/$build_path
-    cp -r $openjdk_path/build/linux-x86_64-normal-server-$DEBUG_LEVEL/bundles/*_bin.tar.gz $kit_upload/$build_path
+    cp -r $openjdk_path/build/linux-x86_64-server-$DEBUG_LEVEL/bundles/*_bin.tar.gz $kit_upload/$build_path
 }
 
 # run_benchmarks 'log_dir' 'config' 'heap_modifier' 'invocations'
